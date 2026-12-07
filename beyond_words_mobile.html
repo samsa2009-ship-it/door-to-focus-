@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101322">
+<title>Beyond Words — English RPG</title>
+<style>
+:root{--bg:#0d1020;--panel:#171c31;--panel2:#202741;--text:#f4f5ff;--muted:#aab2ce;--gold:#ffd477;--cyan:#73e0dc;--pink:#f18ab5;--green:#8ee0a4;--line:#343c5c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -10%,#29345b 0%,#11162a 42%,#0b0e1b 100%);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{max-width:760px;margin:auto;padding:14px 14px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 2px 14px}.brand{font-weight:900;letter-spacing:.11em;font-size:13px;color:var(--gold)}.subbrand{font-size:11px;color:var(--muted);letter-spacing:.08em}.stats{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}.pill{background:#242b45;border:1px solid #394363;padding:5px 9px;border-radius:30px;font-size:12px;color:#e5e9ff}
+.hero{border:1px solid #3b466b;border-radius:24px;padding:19px;background:linear-gradient(135deg,#293457,#1c2541 55%,#332344);position:relative;overflow:hidden;box-shadow:0 15px 40px #0005}.hero:after{content:"✦";position:absolute;right:18px;top:8px;font-size:76px;color:#fff2}.eyebrow{font-size:11px;letter-spacing:.16em;color:var(--cyan);font-weight:800}.hero h1{font-size:clamp(27px,7vw,42px);line-height:1.04;margin:8px 0}.hero p{color:#d5dcf4;max-width:500px;margin:8px 0 15px}.progress{height:8px;background:#11182b;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--gold));width:0;transition:.3s}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:6px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:20px 2px 10px}.section-title h2{font-size:16px;margin:0}.section-title small{color:var(--muted)}
+.map{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.world{background:linear-gradient(145deg,#202944,#151b2d);border:1px solid var(--line);border-radius:17px;padding:13px;text-align:left;min-height:112px;position:relative;transition:.15s}.world:active{transform:scale(.98)}.world .emoji{font-size:25px}.world b{display:block;margin:4px 0 1px}.world small{color:var(--muted)}.world.locked{opacity:.45;filter:saturate(.5)}.world.current{border-color:var(--gold);box-shadow:0 0 0 1px #ffd47744}
+.panel{margin-top:14px;background:linear-gradient(180deg,#1a2036,#141a2d);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 12px 30px #0003}.tag{display:inline-block;background:#29334f;color:var(--cyan);padding:4px 8px;border-radius:7px;font-size:10px;font-weight:800;letter-spacing:.08em}.mission h2{font-size:22px;line-height:1.2;margin:9px 0}.story{color:#d7def4;margin:8px 0 14px}.quote{border-left:3px solid var(--gold);background:#222a43;padding:11px 13px;border-radius:0 12px 12px 0;margin:12px 0;color:#fff}.quote em{color:var(--gold);font-style:normal}.question{font-weight:750;margin:15px 0 9px}.answers{display:grid;gap:8px}.answer{background:#242c47;border:1px solid #3b4668;border-radius:12px;padding:12px;text-align:left;min-height:46px}.answer:active{background:#303c60}.answer.correct{border-color:var(--green);background:#193b36}.answer.wrong{border-color:var(--pink);background:#44253b}.answer:disabled{cursor:default;opacity:1}.inputrow{display:flex;gap:8px}.inputrow input{min-width:0;flex:1;background:#0f1527;border:1px solid #465171;border-radius:12px;color:white;padding:12px;outline:none}.primary{background:linear-gradient(100deg,#67d9d4,#a6e8c1);color:#10192a;font-weight:900;border-radius:12px;padding:12px 16px}.secondary{background:#2a3452;color:#edf0ff;border:1px solid #485477;border-radius:12px;padding:10px 13px}.feedback{margin-top:12px;padding:11px 12px;border-radius:12px;background:#222b45;color:#e8edff}.feedback.good{border:1px solid #4d9d7c}.feedback.bad{border:1px solid #a75e81}.feedback b{display:block;margin-bottom:3px}.hint{font-size:12px;color:var(--muted);margin-top:8px}.bottom{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.bottom button{flex:1}.hidden{display:none!important}.npc{display:flex;gap:12px;align-items:center}.avatar{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(135deg,#47567e,#8a557b);font-size:25px;flex:none}.npc small{color:var(--muted)}.toast{font-size:12px;color:var(--gold);margin-top:8px}.footer{text-align:center;color:#727d9e;font-size:11px;padding:18px 0 6px}
+@media(min-width:600px){.map{grid-template-columns:repeat(3,1fr)}.app{padding-top:24px}.panel{padding:21px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div><div class="brand">✦ BEYOND WORDS</div><div class="subbrand">AN ENGLISH ROLE-PLAY QUEST</div></div><div class="stats"><span class="pill">⭐ <b id="xp">0</b> XP</span><span class="pill">⚔️ <b id="level">1</b> LVL</span><span class="pill">🔥 <b id="streak">0</b></span></div></header>
+<section class="hero">
+<div class="eyebrow">YOUR LANGUAGE, YOUR ADVENTURE</div><h1>Words open<br>new worlds.</h1>
+<p>Город, в котором язык — твой главный инструмент. Раскрывай секреты, выбирай реплики и прокачивай английский.</p>
+<div class="progress"><span id="xpbar"></span></div><div class="progress-label"><span id="rank">Rookie Explorer</span><span id="nextxp">0 / 100 XP</span></div>
+</section>
+<div class="section-title"><h2>🗺️ Карта миров</h2><small>Выбери главу</small></div>
+<div class="map" id="worldmap">
+<button class="world current" data-world="0"><span class="emoji">🌆</span><b>Neon District</b><small>Диалоги · сленг · B1</small></button>
+<button class="world locked" data-world="1"><span class="emoji">🕵️</span><b>The Missing File</b><small>Детектив · лексика · B1+</small></button>
+<button class="world locked" data-world="2"><span class="emoji">🎓</span><b>Campus Secrets</b><small>Университет · грамматика · B2</small></button>
+<button class="world locked" data-world="3"><span class="emoji">🚆</span><b>Across Borders</b><small>Путешествие · речь · B2</small></button>
+<button class="world locked" data-world="4"><span class="emoji">🎭</span><b>Mind Games</b><small>Подтекст · идиомы · B2+</small></button>
+<button class="world locked" data-world="5"><span class="emoji">🌌</span><b>Beyond</b><small>Финал · C1 challenge</small></button>
+</div>
+<section class="panel mission" id="mission">
+<div class="npc"><div class="avatar" id="avatar">🧑🏻‍💻</div><div><b id="speaker">Alex · local guide</b><br><small id="location">Neon District · 21:17</small></div></div>
+<div style="margin-top:14px"><span class="tag" id="missiontag">MISSION 01 · VOCABULARY</span><h2 id="missiontitle">A strange message</h2><p class="story" id="story">Ты только приехала в город. На экране телефона появляется сообщение от незнакомого номера.</p><div class="quote" id="dialogue">“Hey, you're new around here, right? Don't <em>get me wrong</em>, but this place can be a little weird.”</div></div>
+<div class="question" id="question">What does “Don't get me wrong” mean in this context?</div>
+<div class="answers" id="answers"></div>
+<div id="written" class="hidden"><div class="inputrow"><input id="freeanswer" placeholder="Write your answer in English…" autocomplete="off"><button class="primary" id="submitanswer">Check</button></div><div class="hint">Пиши своими словами. Игра проверит ключевой смысл, а не только точное совпадение.</div></div>
+<div id="feedback" class="hidden feedback"></div>
+<div class="bottom"><button class="secondary" id="hintbtn">💡 Подсказка</button><button class="primary hidden" id="nextbtn">Продолжить →</button></div>
+<div class="toast" id="toast">Совет: используй английский как инструмент, а не как предмет для зубрёжки.</div>
+</section>
+<section class="panel"><div class="section-title" style="margin:0 0 8px"><h2>🎒 Твой журнал</h2><small id="donecount">0 / 6 миссий</small></div><div id="journal" style="color:var(--muted);font-size:13px">Пока пусто. Первое открытие ждёт тебя.</div></section>
+<div class="footer">BEYOND WORDS · Learn by living the language ✦</div>
+</div>
+<script>
+const missions=[
+{world:0,tag:"MISSION 01 · VOCABULARY",title:"A strange message",speaker:"Alex · local guide",avatar:"🧑🏻‍💻",location:"Neon District · 21:17",story:"Ты только приехала в город. На экране телефона появляется сообщение от незнакомого номера.",dialogue:'“Hey, you’re new around here, right? Don’t <em>get me wrong</em>, but this place can be a little weird.”',q:'What does “Don’t get me wrong” mean in this context?',opts:["Не пойми меня неправильно","Не обращай на меня внимания","Не принимай меня за другого","Не говори со мной"],a:0,ex:"Это вводная фраза: «не пойми меня неправильно». Её используют перед уточнением, которое может прозвучать резко или неожиданно.",hint:"Эта фраза помогает смягчить то, что человек собирается сказать.",skill:"Vocabulary"},
+{world:0,tag:"MISSION 02 · SLANG",title:"The late-night plan",speaker:"Mia · street photographer",avatar:"📸",location:"Neon District · 21:26",story:"Ты встречаешь Мию возле круглосуточной кофейни. Она предлагает присоединиться к компании.",dialogue:'“We’re just gonna <em>hang out</em> by the river. Nothing fancy. You in?”',q:'Choose the closest meaning of “hang out”.',opts:["Повесить что-либо","Провести время вместе, потусоваться","Уйти домой","Поспорить"],a:1,ex:"Hang out — проводить время вместе, обычно непринуждённо. Например: “Do you wanna hang out after class?”",hint:"Представь встречу друзей без особого плана.",skill:"Slang"},
+{world:0,tag:"MISSION 03 · GRAMMAR",title:"A message from Mia",speaker:"Mia · street photographer",avatar:"📸",location:"Neon District · 22:03",story:"Мия присылает голосовое, но автоматически распознанный текст содержит пропуск. Исправь фразу.",dialogue:'“I ______ this café before, but I’ve never been here at night.”',q:"Choose the grammatically correct option.",opts:["have visited","visited","am visiting","had visit"],a:0,ex:"Present Perfect здесь показывает жизненный опыт к настоящему моменту. Маркер before не задаёт конкретное завершённое время.",hint:"Речь об опыте до настоящего момента, а не о конкретном дне в прошлом.",skill:"Grammar"},
+{world:1,tag:"MISSION 04 · VOCABULARY",title:"The missing file",speaker:"Detective Rowan",avatar:"🕵️",location:"Old Archive · 08:40",story:"В архиве пропал важный файл. Сотрудник говорит, что его коллега вёл себя подозрительно.",dialogue:'“He kept giving <em>vague</em> answers. I couldn’t get a straight explanation out of him.”',q:'What does “vague” mean?',opts:["Подробный и точный","Неясный, расплывчатый","Очень убедительный","Случайный"],a:1,ex:"Vague — неопределённый, неясный, без конкретики. A vague answer — расплывчатый ответ.",hint:"Так говорят об ответе, в котором мало конкретной информации.",skill:"Vocabulary"},
+{world:2,tag:"MISSION 05 · GRAMMAR",title:"The campus interview",speaker:"Professor Lane",avatar:"🎓",location:"Northbridge University · 11:15",story:"На собеседовании профессор просит объяснить, почему ты выбрала именно эту программу. Нужно закончить сложную конструкцию.",dialogue:'“If I ______ about the scholarship earlier, I would have applied.”',q:"Choose the correct form.",opts:["knew","had known","would know","have known"],a:1,ex:"Third Conditional: If + Past Perfect, would have + V3. Мы говорим о нереальной ситуации в прошлом: «Если бы я знала раньше, я бы подала заявку».",hint:"Это сожаление о прошлом: условие не выполнилось, и возможность упущена.",skill:"Grammar"},
+{world:3,tag:"MISSION 06 · SPEAKING",title:"A change of plans",speaker:"Jordan · fellow traveller",avatar:"🧳",location:"Central Station · 17:52",story:"Поезд отменили. Jordan предлагает план, но ты хочешь вежливо возразить и предложить альтернативу.",dialogue:'“Let’s just take the next bus. It’ll probably be fine.”',q:"Write a natural reply in English: politely disagree and suggest checking the train app first.",type:"write",sample:"I’m not sure that’s the best idea. Why don’t we check the train app first?",ex:"Хороший ответ: мягкое несогласие + конкретное предложение. Например: “I’m not sure that’s the best idea. Why don’t we check the train app first?”",hint:"Начни с “I’m not sure…” и добавь предложение с “Why don’t we…”.",skill:"Speaking"}
+];
+let state={xp:0,done:[],world:0,idx:0,streak:0,answered:false};
+try{const saved=JSON.parse(localStorage.getItem("beyondWordsSave")||"null");if(saved)state={...state,...saved}}catch(e){}
+const $=id=>document.getElementById(id);
+function save(){try{localStorage.setItem("beyondWordsSave",JSON.stringify(state))}catch(e){}}
+function updateStats(){
+$("xp").textContent=state.xp;$("level").textContent=1+Math.floor(state.xp/100);$("streak").textContent=state.streak;
+let p=state.xp%100;$("xpbar").style.width=p+"%";$("nextxp").textContent=p+" / 100 XP";
+$("rank").textContent=state.xp>=400?"Language Adventurer":state.xp>=200?"Word Pathfinder":state.xp>=100?"City Explorer":"Rookie Explorer";
+$("donecount").textContent=state.done.length+" / 6 missions";
+$("journal").textContent=state.done.length?state.done.map(i=>"✓ "+missions[i].title).join("  ·  "):"Пока пусто. Первое открытие ждёт тебя.";
+document.querySelectorAll(".world").forEach((el,i)=>{el.classList.toggle("locked",i>unlockedWorld());el.classList.toggle("current",i===state.world)});
+}
+function unlockedWorld(){let max=0;state.done.forEach(i=>{max=Math.max(max,missions[i].world)});return Math.min(5,max+(state.done.length>=1?1:0))}
+function currentMission(){let candidates=missions.map((m,i)=>({...m,i})).filter(m=>m.world===state.world&&!state.done.includes(m.i));if(!candidates.length){let next=missions.findIndex((m,i)=>!state.done.includes(i));if(next<0){finish();return null}state.world=missions[next].world;return {...missions[next],i:next}}return candidates[0]}
+function render(){
+updateStats();let m=currentMission();if(!m)return;
+state.idx=m.i;state.answered=false;
+$("missiontag").textContent=m.tag;$("missiontitle").textContent=m.title;$("speaker").textContent=m.speaker;$("avatar").textContent=m.avatar;$("location").textContent=m.location;$("story").textContent=m.story;$("dialogue").innerHTML=m.dialogue;$("question").textContent=m.q;
+$("answers").innerHTML="";$("written").classList.toggle("hidden",m.type!=="write");$("feedback").classList.add("hidden");$("nextbtn").classList.add("hidden");$("hintbtn").classList.remove("hidden");$("toast").textContent="Награда за правильный ответ: 25 XP";
+if(m.type==="write"){$("freeanswer").value="";$("answers").innerHTML='<div class="hint">Свободный ответ на английском — здесь важнее смысл и естественная формулировка.</div>'}
+else m.opts.forEach((o,i)=>{let b=document.createElement("button");b.className="answer";b.textContent=String.fromCharCode(65+i)+". "+o;b.onclick=()=>choose(i,m);$("answers").appendChild(b)});
+save();
+}
+function feedback(ok,title,body){$("feedback").className="feedback "+(ok?"good":"bad");$("feedback").innerHTML="<b>"+title+"</b>"+body;$("feedback").classList.remove("hidden");$("nextbtn").classList.remove("hidden");$("hintbtn").classList.add("hidden")}
+function choose(i,m){if(state.answered)return;state.answered=true;[...$("answers").children].forEach((b,j)=>{b.disabled=true;if(j===m.a)b.classList.add("correct");if(j===i&&i!==m.a)b.classList.add("wrong")});let ok=i===m.a;if(ok){state.xp+=25;state.streak++;feedback(true,"Correct! +25 XP",m.ex)}else{state.streak=0;feedback(false,"Not quite — no XP this time.",m.ex+" Правильный вариант: "+m.opts[m.a]+".")}save();updateStats()}
+function submitWrite(){if(state.answered)return;let val=$("freeanswer").value.trim();if(val.length<12){$("feedback").className="feedback bad";$("feedback").textContent="Добавь чуть больше деталей — попробуй написать полноценную реплику."; $("feedback").classList.remove("hidden");return}
+state.answered=true;let lower=val.toLowerCase();let hasPolite=/not sure|don't think|do not think|maybe|perhaps|i'd rather|i would rather/.test(lower);let hasSuggest=/why don't|could we|let's|shall we|how about|maybe we/.test(lower);let ok=hasPolite&&hasSuggest;
+if(ok){state.xp+=30;state.streak++;feedback(true,"Nice response! +30 XP","Ты выразила несогласие достаточно мягко и предложила альтернативу. "+missions[5].ex)}
+else{state.streak=0;feedback(false,"Good attempt — refine it.","Нужны две части: вежливое несогласие и предложение проверить приложение. Пример: "+missions[5].sample)}
+save();updateStats()}
+$("submitanswer").onclick=submitWrite;
+$("hintbtn").onclick=()=>{let m=missions[state.idx];$("feedback").className="feedback";$("feedback").innerHTML="<b>💡 Hint</b>"+m.hint;$("feedback").classList.remove("hidden")};
+$("nextbtn").onclick=()=>{if(!state.done.includes(state.idx))state.done.push(state.idx);if(state.done.length===missions.length){finish();return}let next=missions.findIndex((m,i)=>!state.done.includes(i));state.world=missions[next].world;render()};
+function finish(){$("missiontag").textContent="CHAPTER COMPLETE";$("missiontitle").textContent="The first journey is complete";$("story").textContent="Ты прошла стартовую кампанию. Это только начало: попробуй ещё раз, повтори выражения и расширяй собственные ответы."; $("dialogue").textContent="“The more you use a language, the more doors it opens.”";$("question").textContent="Твоя следующая цель — повторить сложные фразы и использовать их в собственных предложениях.";$("answers").innerHTML='<button class="answer" onclick="resetGame()">↻ Начать кампанию заново</button>';$("written").classList.add("hidden");$("feedback").classList.add("hidden");$("hintbtn").classList.add("hidden");$("nextbtn").classList.add("hidden")}
+function resetGame(){state={xp:0,done:[],world:0,idx:0,streak:0,answered:false};save();render()}
+document.querySelectorAll(".world").forEach(el=>el.addEventListener("click",()=>{let w=+el.dataset.world;if(w>unlockedWorld()){ $("toast").textContent="Сначала заверши доступную главу — новые миры откроются постепенно.";return}let first=missions.findIndex((m,i)=>m.world===w&&!state.done.includes(i));if(first>=0){state.world=w;render()}}));
+render();
+</script>
+</body></html>
